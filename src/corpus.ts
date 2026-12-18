@@ -3,7 +3,7 @@
  * Built from content.ts only, so the assistant can never know more than the page shows.
  * Each passage maps to an on-page anchor; citations point visitors back to it.
  */
-import { agentic, credentials, experience, fabric, llmPlatform, outcomes, profile, techMap } from "./content";
+import { agentic, credentials, experience, fabric, llmPlatform, outcomes, profile, techMap } from "./content.js";
 
 export type Passage = { anchor: string; label: string; text: string };
 

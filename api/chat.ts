@@ -14,7 +14,7 @@
  *   {"t":"error","v":"..."}
  */
 import Anthropic from "@anthropic-ai/sdk";
-import { buildCorpus } from "../src/corpus";
+import { buildCorpus } from "../src/corpus.js";
 
 const MODEL = process.env.CHAT_MODEL || "claude-haiku-5-5";
 const MAX_TOKENS = 450;
