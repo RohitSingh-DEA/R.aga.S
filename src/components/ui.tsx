@@ -32,15 +32,17 @@ export function Reveal({
   className = "",
   as: Tag = "div",
   delay = 0,
+  id,
 }: {
   children: ReactNode;
   className?: string;
   as?: ElementType;
   delay?: number;
+  id?: string;
 }) {
   const ref = useReveal<HTMLElement>();
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+    <Tag ref={ref} id={id} className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
       {children}
     </Tag>
   );
@@ -66,9 +68,9 @@ export function Section({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-export function Card({ children, className = "", as = "div", delay = 0 }: { children: ReactNode; className?: string; as?: ElementType; delay?: number }) {
+export function Card({ children, className = "", as = "div", delay = 0, id }: { children: ReactNode; className?: string; as?: ElementType; delay?: number; id?: string }) {
   return (
-    <Reveal as={as} delay={delay} className={`glass glass-hover rounded-3xl ${className}`}>
+    <Reveal as={as} delay={delay} id={id} className={`glass glass-hover rounded-3xl ${className}`}>
       {children}
     </Reveal>
   );

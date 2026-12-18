@@ -146,6 +146,14 @@
   }
 }
 
+/* Highlight a section when a chat citation jumps to it */
+.cite-flash {
+  outline: 2px solid color-mix(in oklab, var(--cyan) 70%, transparent);
+  outline-offset: 6px;
+  border-radius: 1.5rem;
+  transition: outline-color 0.4s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after {

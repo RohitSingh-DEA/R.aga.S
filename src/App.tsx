@@ -1,5 +1,6 @@
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { Chat } from "./components/Chat";
 import { Agentic, Contact, Credentials, Experience, Fabric, Footer, LlmPlatform, Outcomes, TechMap } from "./components/Sections";
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <Chat />
     </>
   );
 }

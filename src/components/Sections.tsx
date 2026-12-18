@@ -37,7 +37,7 @@ export function Agentic() {
       <SectionHeader id="agentic" eyebrow={s.eyebrow} title={s.title} intro={s.intro} />
       <div className="grid gap-4 md:grid-cols-2">
         {s.projects.map((p, i) => (
-          <Card as="article" key={p.title} delay={(i % 2) * 60} className="p-6 md:p-7">
+          <Card as="article" id={`proj-${i}`} key={p.title} delay={(i % 2) * 60} className="scroll-mt-24 p-6 md:p-7">
             <span className="inline-block rounded-full border border-cyan/35 bg-cyan/[0.06] px-3 py-1 font-mono text-[0.66rem] uppercase tracking-[0.25em] text-cyan">
               {p.org}
             </span>
@@ -57,7 +57,7 @@ export function Fabric() {
       <SectionHeader id="fabric" eyebrow={s.eyebrow} title={s.title} intro={s.intro} />
       <div className="grid gap-4 md:grid-cols-2">
         {s.cards.map((c, i) => (
-          <Card key={c.title} delay={(i % 2) * 60} className="p-6 md:p-7">
+          <Card id={`fabric-${i}`} key={c.title} delay={(i % 2) * 60} className="scroll-mt-24 p-6 md:p-7">
             <h3 className="text-lg font-semibold text-violet md:text-xl">{c.title}</h3>
             <p className="mt-3 text-[0.94rem] leading-relaxed text-muted-foreground">{c.body}</p>
           </Card>
@@ -102,8 +102,8 @@ export function Experience() {
     <Section id="experience">
       <SectionHeader id="experience" eyebrow={s.eyebrow} title={s.title} />
       <ol className="grid gap-4">
-        {s.roles.map((r) => (
-          <Card as="li" key={r.title + r.org} className="p-6 md:p-8">
+        {s.roles.map((r, i) => (
+          <Card as="li" id={`role-${i}`} key={r.title + r.org} className="scroll-mt-24 p-6 md:p-8">
             <article>
               <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
