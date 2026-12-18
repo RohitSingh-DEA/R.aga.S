@@ -15,7 +15,36 @@ It recreates the original Lovable design as static pages, prerendered at build t
 | Fonts | Self-hosted via Fontsource (Space Grotesk, Inter Tight, JetBrains Mono) | No third-party requests; latin subsets only |
 | Hosting | Vercel (static) | Security headers and caching set in `vercel.json` |
 
-No backend, no API keys and no environment variables.
+The page itself is static. The only server code is the assistant's API (`api/chat.ts`), and its one secret, `ANTHROPIC_API_KEY`, lives only in Vercel's environment variables.
+
+## Portfolio assistant ("Ask about Rohit")
+
+A chat panel that answers visitors' questions about Rohit's work, with citations that jump to the matching section of the page.
+
+- **Grounding:** `src/corpus.ts` turns `content.ts` into about 50 passages, each tied to an on-page anchor. They are sent to Claude as one custom-content document with native citations enabled, so every claim is tied to a passage. There is no vector database; the whole corpus fits in one prompt.
+- **API:** `api/chat.ts`, a Vercel Function that streams NDJSON (`text`, `cite`, `done`, `error`) and calls `claude-haiku-5-5` (override with `CHAT_MODEL`).
+- **Guardrails:**
+  - It answers only from the document, declines anything else, and has no tools.
+  - Questions are capped at 500 characters and conversations at 6 turns; answers are capped at 450 output tokens.
+  - It allows about 10 requests per minute and 60 per day per visitor. This limit is best effort, per function instance.
+  - Requests from other websites are blocked (same-origin check).
+- **Privacy:** chats are not stored.
+- **Cost:** the system prompt and document are prompt-cached. Set a monthly spend limit in the Anthropic console.
+- **Connect:** after a grounded answer, visitors can draft an opportunity message pre-filled from their question and the cited topics. They send it from their own app (email app, Gmail, Outlook, LinkedIn, WhatsApp, SMS); nothing is sent from this site.
+
+### Configuration
+
+| Variable | Where | Required |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Vercel → Project → Settings → Environment Variables (Production) | Yes. Without it the chat replies "offline, email Rohit". |
+| `CHAT_MODEL` | same | No (defaults to `claude-haiku-5-5`) |
+
+### Tests and evals
+
+```bash
+npm run test:api                                   # offline: validation, streaming, citations, rate limit (needs tests/mock-anthropic.mjs running and ANTHROPIC_BASE_URL=http://localhost:8787)
+npm run eval:chat -- https://rohit-ai-hub.vercel.app   # 20-question live eval: citations, no unsupported numbers, declines
+```
 
 ## Project structure
 
